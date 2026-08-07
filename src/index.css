@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ── Dark mode: class-based ── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* ── Light palette (default) ── */
+  --color-ink: #0f0e13;
+  --color-ink-soft: #3a3742;
+  --color-clay: #d4922f;
+  --color-clay-dark: #a06f1f;
+  --color-clay-light: #e8b454;
+  --color-clay-pale: #f5e6c8;
+  --color-cream: #f5f3ef;
+  --color-sand: #ebe8e2;
+  --color-sand-dark: #ddd9d0;
+  --color-stone: #8a8590;
+  --color-sage: #7a8b6f;
+  --color-sage-dark: #5a6b4f;
+
+  /* ── Fixed colors (never change between modes) ── */
+  --color-ink-fixed: #0f0e13;
+  --color-cream-fixed: #f5f3ef;
+}
+
+/* ── Dark palette overrides ── */
+.dark {
+  --color-ink: #f5f3ef;
+  --color-ink-soft: #c4c0c8;
+  --color-clay: #e8b454;
+  --color-clay-dark: #d4922f;
+  --color-clay-light: #f0c878;
+  --color-clay-pale: #3a2f1a;
+  --color-cream: #15131a;
+  --color-sand: #1f1d24;
+  --color-sand-dark: #2d2a35;
+  --color-stone: #9a95a0;
+  --color-sage: #8a9b7f;
+  --color-sage-dark: #9aab8f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+::selection {
+  background-color: var(--color-clay);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-sand); }
+::-webkit-scrollbar-thumb { background: var(--color-sand-dark); border-radius: 999px; border: 2px solid var(--color-sand); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-stone); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 32s linear infinite; }
+
+.text-balance { text-wrap: balance; }
+
+/* ── Section that stays dark in both modes (footer, CTAs) ── */
+.section-dark {
+  background-color: var(--color-ink-fixed);
+  color: var(--color-cream-fixed);
+}
+.section-dark .text-cream\/80 { color: rgba(245, 243, 239, 0.8); }
+.section-dark .text-cream\/70 { color: rgba(245, 243, 239, 0.7); }
+.section-dark .text-cream\/60 { color: rgba(245, 243, 239, 0.6); }
+.section-dark .text-cream\/40 { color: rgba(245, 243, 239, 0.4); }
+.section-dark .text-cream\/30 { color: rgba(245, 243, 239, 0.3); }
+.section-dark .text-cream\/10 { color: rgba(245, 243, 239, 0.1); }
+.section-dark .border-cream\/10 { border-color: rgba(245, 243, 239, 0.1); }
+.section-dark .bg-cream\/10 { background-color: rgba(245, 243, 239, 0.1); }
+.section-dark .bg-cream\/20 { background-color: rgba(245, 243, 239, 0.2); }
+
+/* Premium gradient utility */
+.bg-gradient-gold {
+  background: linear-gradient(135deg, var(--color-clay) 0%, var(--color-clay-light) 100%);
+}
+.bg-gradient-dark {
+  background: linear-gradient(135deg, var(--color-ink-fixed) 0%, #1a1820 100%);
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(245, 243, 239, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dark .glass {
+  background: rgba(21, 19, 26, 0.8);
+}
+
+/* Premium shadow */
+.shadow-premium {
+  box-shadow: 0 4px 24px -8px rgba(15, 14, 19, 0.12), 0 2px 8px -4px rgba(15, 14, 19, 0.08);
+}
+.shadow-premium-lg {
+  box-shadow: 0 12px 48px -12px rgba(15, 14, 19, 0.18), 0 4px 16px -8px rgba(15, 14, 19, 0.1);
+}
+.dark .shadow-premium {
+  box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.4), 0 2px 8px -4px rgba(0, 0, 0, 0.3);
+}
+.dark .shadow-premium-lg {
+  box-shadow: 0 12px 48px -12px rgba(0, 0, 0, 0.5), 0 4px 16px -8px rgba(0, 0, 0, 0.35);
+}
+
+/* Smooth focus ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for theme-aware elements */
+.theme-transition {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
